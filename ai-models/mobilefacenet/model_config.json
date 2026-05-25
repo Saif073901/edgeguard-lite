@@ -1,0 +1,32 @@
+{
+  "model_name": "MobileFaceNet",
+  "version": "1.0.0",
+  "framework": "TensorFlow Lite",
+  "quantization": "INT8 Full Integer",
+  "input": {
+    "tensor_name": "input_face",
+    "shape": [1, 112, 112, 3],
+    "type": "FLOAT32",
+    "preprocessing": {
+      "scale": 128.0,
+      "offset": 127.5,
+      "format": "RGB",
+      "normalization_range": [-1.0, 1.0]
+    }
+  },
+  "output": {
+    "tensor_name": "l2_norm",
+    "shape": [1, 128],
+    "type": "FLOAT32",
+    "description": "L2-normalized 128-dimensional floating point embedding"
+  },
+  "inference_metrics": {
+    "target_fps": 30,
+    "max_ram_bytes": 10485760,
+    "typical_inference_ms_midrange": 12
+  },
+  "verification_thresholds": {
+    "cosine_similarity_threshold": 0.65,
+    "confidence_multiplier": 100.0
+  }
+}

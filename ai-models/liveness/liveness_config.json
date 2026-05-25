@@ -1,0 +1,27 @@
+{
+  "liveness_methods": {
+    "blink_detection": {
+      "enabled": true,
+      "ear_closed_threshold": 0.22,
+      "ear_opened_threshold": 0.28,
+      "consecutive_frames_closed": 2,
+      "required_blinks_count": 2
+    },
+    "head_pose_estimation": {
+      "enabled": true,
+      "yaw_turn_threshold_degrees": 18.0,
+      "pitch_nod_threshold_degrees": 12.0,
+      "required_movements": ["TURN_LEFT", "TURN_RIGHT"]
+    },
+    "texture_analysis": {
+      "enabled": true,
+      "laplacian_variance_blur_threshold": 80.0,
+      "description": "Calculates variance of Laplacian to reject flat printed paper attacks (below threshold = blurred/printed photo)"
+    }
+  },
+  "challenge_response": {
+    "randomize_challenges": true,
+    "max_challenges_per_session": 2,
+    "challenge_timeout_seconds": 12.0
+  }
+}

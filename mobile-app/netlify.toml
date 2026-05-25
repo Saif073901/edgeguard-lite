@@ -1,0 +1,27 @@
+# netlify.toml - Netlify configuration file for EdgeGuard Lite mobile-app web export
+
+[build]
+  # Target directory containing the compiled SPA assets
+  publish = "dist"
+  # Automated build command for Netlify CI/CD pipeline
+  command = "npm run build -- --legacy-peer-deps"
+
+[[redirects]]
+  # Redirect all deep links back to index.html to support React Navigation browser routing
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  # Optimize browser caching and delivery headers for premium load performance
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    Content-Security-Policy = "upgrade-insecure-requests"
+
+[[headers]]
+    for = "/assets/*"
+    [headers.values]
+      Cache-Control = "public, max-age=31536000, immutable"

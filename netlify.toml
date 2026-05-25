@@ -1,0 +1,28 @@
+# netlify.toml - Netlify configuration for EdgeGuard Lite Admin Dashboard
+
+[build]
+  base = "web-dashboard"
+  publish = "out"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_PUBLIC_SUPABASE_URL = "https://gkmoagixeagqkxrrjxpv.supabase.co"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrbW9hZ2l4ZWFncWt4cnJqeHB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2ODY3OTEsImV4cCI6MjA5NTI2Mjc5MX0.Vvx-JJtdtbIjQLASGIIB4fymXjzwndWfuY1U84l9Ctw"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
